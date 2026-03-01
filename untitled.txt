@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Aca 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            z-index: 10; /* Agar teks berada di depan hati */
+        }
+
+        .slide {
+            display: none;
+            padding: 20px;
+            animation: fade 0.8s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {opacity: 0; transform: scale(0.9);}
+            to {opacity: 1; transform: scale(1);}
+        }
+
+        h1 { font-size: 32px; margin-bottom: 10px; }
+        p { font-size: 18px; margin-bottom: 20px; }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #ff4e78;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffe3ec;
+            transform: translateY(-3px);
+        }
+
+        .panda {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {transform: translateY(0);}
+            50% {transform: translateY(-20px);}
+        }
+
+        /* Perbaikan CSS Love Jatuh */
+        .heart {
+            position: fixed;
+            top: -50px;
+            color: #fff;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1; /* Di belakang tombol */
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="lagu" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+    <div class="slide active">
+        <div class="panda">🐼</div>
+        <h1>Hai Aca 💖</h1>
+        <p>Aca itu lucu banget kayak panda ini 🐼✨</p>
+        <button onclick="nextSlide()">Buka Pesan ➡</button>
+    </div>
+
+    <div class="slide">
+        <div class="panda">🐼💕</div>
+        <h1>Aca Cantik Banget</h1>
+        <p>Senyum Aca bikin hari jadi cerah dan hati jadi tenang ☀️</p>
+        <button onclick="prevSlide()">⬅ Balik</button>
+        <button onclick="nextSlide()">Lanjut ➡</button>
+    </div>
+
+    <div class="slide">
+        <div class="panda">🐼🌸</div>
+        <h1>Aca Itu Spesial</h1>
+        <p>Aca baik, manis, perhatian, dan selalu bikin bahagia 💕</p>
+        <button onclick="prevSlide()">⬅ Balik</button>
+        <button onclick="nextSlide()">Lanjut ➡</button>
+    </div>
+
+    <div class="slide">
+        <div class="panda">🐼💖</div>
+        <h1>I Love You Aca ❤️</h1>
+        <p>Semoga kita selalu bareng dan saling jaga yaa 💞</p>
+        <button onclick="prevSlide()">⬅ Balik</button>
+        <button onclick="restart()">Ulangi 🔄</button>
+    </div>
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const musik = document.getElementById("lagu");
+
+function nextSlide() {
+    // Memulai musik saat tombol pertama diklik
+    musik.play().catch(e => console.log("Musik butuh interaksi user"));
+    
+    slides[currentSlide].classList.remove("active");
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add("active");
+}
+
+function prevSlide() {
+    slides[currentSlide].classList.remove("active");
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    slides[currentSlide].classList.add("active");
+}
+
+function restart() {
+    slides[currentSlide].classList.remove("active");
+    currentSlide = 0;
+    slides[currentSlide].classList.add("active");
+}
+
+/* Fungsi Love Jatuh */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    
+    // Posisi acak horizontal
+    heart.style.left = Math.random() * 100 + "vw";
+    
+    // Kecepatan jatuh acak
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    
+    // Ukuran acak
+    heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+    
+    // Transparansi acak
+    heart.style.opacity = Math.random();
+
+    document.body.appendChild(heart);
+
+    // Hapus dari DOM agar tidak berat
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+// Munculkan hati setiap 300ms
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
